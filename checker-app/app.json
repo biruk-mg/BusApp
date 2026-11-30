@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "MugoBus Checker",
+    "slug": "mugobus-checker",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mugobus.checker"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#C0392B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.mugobus.checker",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "isIosBackgroundLocationEnabled": false,
+          "locationAlwaysAndWhenInUsePermission": "MugoBus Checker shares the bus location with passengers while a trip is running.",
+          "locationWhenInUsePermission": "MugoBus Checker shares the bus location with passengers while a trip is running."
+        }
+      ]
+    ],
+    "scheme": "mugobus-checker"
+  }
+}
