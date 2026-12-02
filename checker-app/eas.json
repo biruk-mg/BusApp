@@ -4,11 +4,11 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://YOUR-API.onrender.com" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://mugobus-api.onrender.com" }
     },
     "production": {
       "android": { "buildType": "app-bundle" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://YOUR-API.onrender.com" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://mugobus-api.onrender.com" }
     }
   }
 }

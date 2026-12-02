@@ -36,6 +36,15 @@ export async function askForLocation(): Promise<Readiness> {
   return 'OK'
 }
 
+/** The same check as askForLocation, but it never asks: used to show "location is ready". */
+export async function checkReadiness(): Promise<Readiness> {
+  const { foreground, background } = await readPermissions()
+  if (!foreground) return 'FOREGROUND_DENIED'
+  if (!background) return 'BACKGROUND_DENIED'
+  if (!(await Location.hasServicesEnabledAsync())) return 'GPS_OFF'
+  return 'OK'
+}
+
 /** Starts reading GPS in the background, with the notification Android requires while it does. */
 export async function startSharing(trip: { id: string; label: string }): Promise<void> {
   await saveSession({ tripId: trip.id, label: trip.label, startedAt: Date.now(), lastSentTimestamp: 0 })

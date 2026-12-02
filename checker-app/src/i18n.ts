@@ -23,7 +23,7 @@ const en = {
   endBody: 'Passengers will stop seeing the bus.', cancel: 'Cancel', yesEnd: 'Yes, end trip', tripEnded: 'Trip ended',
   tripEndedBody: 'Location is no longer shared.', back: 'Back to trips',
   sharing: 'Sharing location', starting: 'Starting...', lastSent: 'Last sent {x} ago',
-  noSignalFor: 'No signal for {x}. Still trying.', stopped: 'Location sharing stopped', tapToFix: 'Fix it',
+  noSignalFor: 'No signal for {x}', stopped: 'Location sharing stopped', tapToFix: 'Fix it',
   gpsOff: 'Location is off. Turn on GPS.', tripNotLive: 'This trip is not live any more.', loginAgain: 'Please log in again.',
   notAllowed: 'This account can no longer share this trip.', rejected: 'The server did not accept the position.',
   accuracy: 'Accuracy about {x} m', keepOpen: 'Do not close the app from the recent apps list. You can turn the screen off.',
@@ -31,6 +31,17 @@ const en = {
   phoneSetup: 'Phone setup', logoutWhileSharing: 'You are sharing a trip. Logging out stops sharing. Log out anyway?',
   loadFailed: 'Could not load trips', retry: 'Try again', fixPermission: 'Location permission is needed. Open the settings and allow "all the time".',
   permissionNeeded: 'Location is needed',
+  loginSubtitle: 'Ticket checker app', staffLogin: 'Staff login',
+  setupEyebrow: 'One-time setup', readiness: 'Phone readiness', setupProgress: '{x} of 3 ready', actionNeeded: 'Action needed', ready: 'Ready',
+  setupReadyNote: 'All set. You can start your shift.', setupWaitNote: 'The button turns on when all 3 are ready.',
+  leavesIn: 'Leaves in {x}', dueAgo: 'Was due {x} ago', departure: 'Scheduled departure',
+  seatCapacity: 'Seats', soldOf: '{x} of {y} seats sold', percentSold: '{x}% sold', notBoarded: '{x} not boarded',
+  locationReady: 'Location is ready', locationNotReady: 'Location needs permission', startNote: 'Sharing starts when you tap Start trip.',
+  lastSentShort: 'Last sent', speed: 'Speed', accuracyShort: 'Accuracy', kmh: 'km/h',
+  connecting: 'Connecting', retrying: 'Still trying', weakSignal: 'Weak signal', sharingStopped: 'Sharing stopped', resume: 'Resume sharing from this phone',
+  summary: 'Trip summary', duration: 'Duration', startedLabel: 'Started', endedLabel: 'Ended', plate: 'Bus',
+  officer: 'Signed in', roleChecker: 'Checker', roleManager: 'Manager', openTrip: 'Open', tripsCount: 'Trips',
+  seatsWord: 'seats', busStandard: 'Standard bus', busLuxury: 'Luxury bus', busMinibus: 'Minibus',
 } as const
 
 type Key = keyof typeof en
@@ -56,7 +67,7 @@ const am: Record<Key, string> = {
   endBody: 'ተሳፋሪዎች አውቶቡሱን ማየት ያቆማሉ።', cancel: 'ተወው', yesEnd: 'አዎ፣ አብቃ', tripEnded: 'ጉዞ ተጠናቋል',
   tripEndedBody: 'አካባቢ ከአሁን በኋላ አይላክም።', back: 'ወደ ጉዞዎች ተመለስ',
   sharing: 'አካባቢ በመላክ ላይ', starting: 'በመጀመር ላይ...', lastSent: 'የመጨረሻ ላክ፦ ከ{x} በፊት',
-  noSignalFor: 'ለ{x} ምልክት የለም። አሁንም እየሞከረ ነው።', stopped: 'የአካባቢ መላክ ቆሟል', tapToFix: 'አስተካክል',
+  noSignalFor: 'ለ{x} ምልክት የለም', stopped: 'የአካባቢ መላክ ቆሟል', tapToFix: 'አስተካክል',
   gpsOff: 'አካባቢ ጠፍቷል። ጂፒኤስን ያብሩ።', tripNotLive: 'ይህ ጉዞ ከአሁን በኋላ አልቋል።', loginAgain: 'እባክዎ እንደገና ይግቡ።',
   notAllowed: 'ይህ መለያ ይህን ጉዞ መላክ አይችልም።', rejected: 'አገልጋዩ አቀማመጡን አልተቀበለውም።',
   accuracy: 'ትክክለኛነት ወደ {x} ሜ', keepOpen: 'መተግበሪያውን ከቅርብ ጊዜ መተግበሪያዎች ዝርዝር አይዝጉት። ስክሪኑን ማጥፋት ይችላሉ።',
@@ -64,6 +75,17 @@ const am: Record<Key, string> = {
   phoneSetup: 'የስልክ ዝግጅት', logoutWhileSharing: 'ጉዞ እየላኩ ነው። መውጣት መላክን ያቆማል። ቢሆንም ይውጡ?',
   loadFailed: 'ጉዞዎችን መጫን አልተቻለም', retry: 'እንደገና ሞክር', fixPermission: 'የአካባቢ ፈቃድ ያስፈልጋል። ቅንብሩን ከፍተው "ሁልጊዜ ፍቀድ" ይምረጡ።',
   permissionNeeded: 'አካባቢ ያስፈልጋል',
+  loginSubtitle: 'የቼከር መተግበሪያ', staffLogin: 'የሰራተኛ መግቢያ',
+  setupEyebrow: 'የአንድ ጊዜ ዝግጅት', readiness: 'የስልክ ዝግጁነት', setupProgress: '{x} ከ3 ዝግጁ', actionNeeded: 'እርምጃ ያስፈልጋል', ready: 'ዝግጁ',
+  setupReadyNote: 'ሁሉም ተዘጋጅቷል። ሥራዎን መጀመር ይችላሉ።', setupWaitNote: 'ሦስቱም ዝግጁ ሲሆኑ አዝራሩ ይበራል።',
+  leavesIn: 'ከ{x} በኋላ ይነሳል', dueAgo: 'ከ{x} በፊት መነሳት ነበረበት', departure: 'የመነሻ ሰዓት',
+  seatCapacity: 'መቀመጫዎች', soldOf: '{x} ከ{y} መቀመጫዎች ተሽጠዋል', percentSold: '{x}% ተሽጧል', notBoarded: '{x} አልተሳፈሩም',
+  locationReady: 'አካባቢ ዝግጁ ነው', locationNotReady: 'አካባቢ ፈቃድ ያስፈልጋል', startNote: 'ጉዞ ሲጀምሩ መላክ ይጀምራል።',
+  lastSentShort: 'የመጨረሻ ላክ', speed: 'ፍጥነት', accuracyShort: 'ትክክለኛነት', kmh: 'ኪ.ሜ/ሰ',
+  connecting: 'በመገናኘት ላይ', retrying: 'አሁንም እየሞከረ ነው', weakSignal: 'ደካማ ምልክት', sharingStopped: 'መላክ ቆሟል', resume: 'ከዚህ ስልክ መላክ ቀጥል',
+  summary: 'የጉዞ ማጠቃለያ', duration: 'የቆይታ ጊዜ', startedLabel: 'የተጀመረው', endedLabel: 'የተጠናቀቀው', plate: 'አውቶቡስ',
+  officer: 'የገቡት', roleChecker: 'ተቆጣጣሪ', roleManager: 'አስተዳዳሪ', openTrip: 'ክፈት', tripsCount: 'ጉዞዎች',
+  seatsWord: 'መቀመጫ', busStandard: 'መደበኛ አውቶቡስ', busLuxury: 'ቅንጡ አውቶቡስ', busMinibus: 'ሚኒባስ',
 }
 
 export type TKey = Key

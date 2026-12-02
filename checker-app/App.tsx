@@ -70,12 +70,12 @@ export default function App() {
   }, [screen])
 
   if (screen === 'boot') {
-    return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: color.dark }}><ActivityIndicator color={color.gold} /></View>
+    return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: color.navy }}><ActivityIndicator color={color.gold} /></View>
   }
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={screen === 'login' || screen === 'trips' ? 'light' : 'dark'} />
+      <StatusBar style='light' />
       {screen === 'login' && (
         <LoginScreen
           t={t}
@@ -89,12 +89,12 @@ export default function App() {
           }}
         />
       )}
-      {screen === 'setup' && <SetupScreen t={t} onReady={async () => { await markSetupDone(); setScreen('trips') }} />}
+      {screen === 'setup' && <SetupScreen t={t} lang={lang} setLang={setLang} onReady={async () => { await markSetupDone(); setScreen('trips') }} />}
       {screen === 'trips' && user && token && (
-        <TripsScreen t={t} user={user} token={token} onOpen={(next) => { setTrip(next); setScreen('trip') }} onSettings={async () => { setSharing(!!(await getSession())); setScreen('settings') }} onLoginNeeded={goLogin} />
+        <TripsScreen t={t} lang={lang} setLang={setLang} user={user} token={token} onOpen={(next) => { setTrip(next); setScreen('trip') }} onSettings={async () => { setSharing(!!(await getSession())); setScreen('settings') }} onLoginNeeded={goLogin} />
       )}
       {screen === 'trip' && trip && token && (
-        <TripScreen t={t} trip={trip} token={token} onBack={() => setScreen('trips')} onLoginNeeded={goLogin} onChanged={setTrip} />
+        <TripScreen t={t} lang={lang} setLang={setLang} trip={trip} token={token} onBack={() => setScreen('trips')} onLoginNeeded={goLogin} onChanged={setTrip} />
       )}
       {screen === 'settings' && user && (
         <SettingsScreen t={t} lang={lang} setLang={setLang} user={user} version={appJson.expo.version} sharing={sharing} onSetup={() => setScreen('setup')} onLogout={logout} onBack={() => setScreen('trips')} />

@@ -129,3 +129,38 @@ describe('who can use the app', () => {
     expect(whyNotAllowed(staff('CHECKER', { mustChangePassword: true }))).toBe('CHANGE_PASSWORD')
   })
 })
+
+import { durationText, formatDate, initials, minutesText, minutesUntil, percent, speedKmh } from '../src/logic/tripTracking'
+
+describe('numbers and words for the screens', () => {
+  it('converts GPS speed to km/h, and says nothing when there is none', () => {
+    expect(speedKmh(15)).toBe(54)
+    expect(speedKmh(0)).toBe(0)
+    expect(speedKmh(null)).toBeNull()
+    expect(speedKmh(-1)).toBeNull()
+    expect(speedKmh(Number.NaN)).toBeNull()
+  })
+  it('counts minutes to a time, negative once it has passed', () => {
+    const now = Date.parse('2026-11-29T06:00:00Z')
+    expect(minutesUntil('2026-11-29T06:15:00Z', now)).toBe(15)
+    expect(minutesUntil('2026-11-29T05:50:00Z', now)).toBe(-10)
+  })
+  it('writes minutes as min, h, and h min', () => {
+    expect([minutesText(5), minutesText(60), minutesText(125), minutesText(-3)]).toEqual(['5 min', '1 h', '2 h 05 min', '0 min'])
+  })
+  it('works out how long a trip took', () => {
+    expect(durationText('2026-11-29T04:00:00Z', '2026-11-29T08:12:00Z')).toBe('4 h 12 min')
+    expect(durationText(null, '2026-11-29T08:12:00Z')).toBe('')
+    expect(durationText('2026-11-29T09:00:00Z', '2026-11-29T08:00:00Z')).toBe('')
+  })
+  it('gives a share of a whole between 0 and 100', () => {
+    expect([percent(32, 54), percent(0, 0), percent(60, 50), percent(-1, 50)]).toEqual([59, 0, 100, 0])
+  })
+  it('writes dates and initials', () => {
+    expect(formatDate('2026-11-29', 'en')).toBe('29 Nov 2026')
+    expect(formatDate('2026-03-05', 'am')).toBe('5/3/2026')
+    expect(initials('Abebe Kebede')).toBe('AK')
+    expect(initials('  solo ')).toBe('S')
+    expect(initials('')).toBe('?')
+  })
+})

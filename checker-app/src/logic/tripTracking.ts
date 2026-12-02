@@ -92,9 +92,11 @@ export type Problem = 'NO_SIGNAL' | 'NOT_LIVE' | 'LOGIN' | 'NOT_ALLOWED' | 'REJE
 export interface SharingStatus {
   lastSentAt: number | null
   accuracy: number | null
+  /** Metres per second, from the GPS (shown as km/h) */
+  speed?: number | null
   problem: Problem | null
 }
-export const EMPTY_STATUS: SharingStatus = { lastSentAt: null, accuracy: null, problem: null }
+export const EMPTY_STATUS: SharingStatus = { lastSentAt: null, accuracy: null, speed: null, problem: null }
 
 export interface AfterFailure {
   /** RETRY: keep sharing, the next reading goes out in 20 s. STOP/LOGIN: sharing must end. */
@@ -143,3 +145,42 @@ export function shiftDate(date: string, days: number): string {
 
 /** "07:30" in Addis for an ISO time from the server */
 export const addisClock = (iso: string) => new Date(new Date(iso).getTime() + ADDIS_OFFSET_MS).toISOString().slice(11, 16)
+
+// ─── Words and numbers for the screens ───────────────────────────────────────
+
+/** GPS speed in metres per second to km/h, or null when the phone gave none. */
+export const speedKmh = (metresPerSecond: number | null | undefined): number | null =>
+  typeof metresPerSecond === 'number' && Number.isFinite(metresPerSecond) && metresPerSecond >= 0 ? Math.round(metresPerSecond * 3.6) : null
+
+/** Whole minutes from `now` to a time (negative when it has passed). */
+export const minutesUntil = (iso: string, now: number) => Math.round((new Date(iso).getTime() - now) / 60000)
+
+/** "35 min", "2 h", "2 h 05 min" */
+export function minutesText(total: number): string {
+  const minutes = Math.max(0, Math.round(total))
+  if (minutes < 60) return `${minutes} min`
+  const h = Math.floor(minutes / 60)
+  const m = minutes % 60
+  return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, '0')} min`
+}
+
+/** How long a trip took, from two ISO times. Empty text when either is missing. */
+export function durationText(fromIso: string | null | undefined, toIso: string | null | undefined): string {
+  if (!fromIso || !toIso) return ''
+  const minutes = (new Date(toIso).getTime() - new Date(fromIso).getTime()) / 60000
+  return Number.isFinite(minutes) && minutes >= 0 ? minutesText(minutes) : ''
+}
+
+/** A share of a whole, 0 to 100 */
+export const percent = (part: number, whole: number) => (whole > 0 ? Math.max(0, Math.min(100, Math.round((part * 100) / whole))) : 0)
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/** "2026-11-29" as "29 Nov 2026" (English) or "29/11/2026" (Amharic: no month names to get wrong) */
+export function formatDate(date: string, lang: 'en' | 'am'): string {
+  const [y, m, d] = date.split('-').map(Number)
+  return lang === 'en' ? `${d} ${MONTHS[m - 1]} ${y}` : `${d}/${m}/${y}`
+}
+
+export const initials = (name: string) =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || '?'

@@ -41,7 +41,7 @@ TaskManager.defineTask<{ locations?: Location.LocationObject[] }>(LOCATION_TASK,
     const result = await sendLocation(token, session.tripId, positionBody(fix))
     if (result.ok) {
       await updateSession({ lastSentTimestamp: fix.timestamp })
-      await saveStatus({ lastSentAt: Date.now(), accuracy: fix.accuracy, problem: null })
+      await saveStatus({ lastSentAt: Date.now(), accuracy: fix.accuracy, speed: fix.speed, problem: null })
       return
     }
     const next = afterFailure(result.status)
